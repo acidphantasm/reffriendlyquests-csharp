@@ -46,7 +46,9 @@
         "value": 10,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   },
   "68341f6fe2e7ef70a3060a0a": {
     "AvailableForFinish": [
@@ -95,7 +97,9 @@
         "value": 15,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   },
   "6834202a186efa3c5b07f9a2": {
     "AvailableForFinish": [
@@ -144,7 +148,9 @@
         "value": 20,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   },
   "683421515619c8e2a9031511": {
     "AvailableForFinish": [
@@ -193,7 +199,9 @@
         "value": 25,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   },
   "68342265a8d674b5740b31f0": {
     "AvailableForFinish": [
@@ -242,7 +250,9 @@
         "value": 50,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   },
   "68342446a8d674b5740b31fc": {
     "AvailableForFinish": [
@@ -629,6 +639,8 @@
         "value": 10,
         "visibilityConditions": []
       }
-    ]
+    ],
+    "AvailableForStart": [],
+    "Fail": []
   }
 }
