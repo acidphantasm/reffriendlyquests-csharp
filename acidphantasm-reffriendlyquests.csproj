@@ -1,66 +1,48 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>RefFriendlyQuests</RootNamespace>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <OutputType>Library</OutputType>
-    <Version>2.1.0</Version>
-    <!-- The two lines below will set the output path for the binaries -->
-    <OutputPath>bin\$(Configuration)\$(ProjectName)\$(AssemblyName)\</OutputPath>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>RefFriendlyQuests</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<OutputType>Library</OutputType>
+		<Version>2.1.1</Version>
+		<OutputPath>$(SptPath)\user\mods\RefFriendlyQuests\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<DebugType>none</DebugType>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="SPTarkov.Common" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.DI" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.Server.Core" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.Server.Web" Version="4.1.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" ExcludeAssets="runtime" />
+	</ItemGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-        <DebugType>None</DebugType>
-        <DebugSymbols>false</DebugSymbols>
-        <GenerateDependencyFile>false</GenerateDependencyFile>
-        <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
-    </PropertyGroup>
-    <PropertyGroup>
-        <TarkovDir Condition=" '$(TarkovDir)' == '' ">D:\SPT 4.1 BE\</TarkovDir>
-    </PropertyGroup>
+	<ItemGroup>
+		<Reference Include="SPTarkov.Common">
+			<HintPath>$(SptPath)\SPTarkov.Common.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.DI">
+			<HintPath>$(SptPath)\SPTarkov.DI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.Server.Core">
+			<HintPath>$(SptPath)\SPTarkov.Server.Core.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SPTarkov.Server.Web">
+			<HintPath>$(SptPath)\SPTarkov.Server.Web.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="SemanticVersioning">
+			<HintPath>$(SptPath)\SemanticVersioning.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-        <DefineConstants>DEBUG;TRACE</DefineConstants>
-    </PropertyGroup>
+	<ItemGroup>
+		<None Update="db\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 
-    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-        <PropertyGroup>
-            <ModOutputDir>$(TarkovDir)SPT_Runtime\user\mods\$(ProjectName)\</ModOutputDir>
-            <ReleaseOutputDir>$(ProjectDir)release\$(ProjectName)\SPT_Runtime\user\mods\$(ProjectName)\</ReleaseOutputDir>
-            <ZipFile>$(ProjectDir)release\$(ProjectName).7z</ZipFile>
-            <SevenZipExe>"C:\Program Files\7-Zip\7z.exe"</SevenZipExe>
-        </PropertyGroup>
-
-        <ItemGroup>
-            <ServerComponents Include="$(ProjectDir)bin\Release\$(ProjectName)\*.*" />
-            <Data Include="$(ProjectDir)db\*.*" />
-            <License Include="$(ProjectDir)LICENSE" />
-        </ItemGroup>
-
-        <Copy SourceFiles="@(ServerComponents)" DestinationFolder="$(ModOutputDir)%(RecursiveDir)" />
-        <Copy SourceFiles="@(License)" DestinationFolder="$(ModOutputDir)%(RecursiveDir)" />
-        <Copy SourceFiles="@(Data)" DestinationFolder="$(ModOutputDir)db\%(RecursiveDir)" />
-
-        <MakeDir Directories="$(ProjectDir)release" Condition="!Exists('$(ProjectDir)release')" />
-        <MakeDir Directories="$(ReleaseOutputDir)" Condition="!Exists('$(ReleaseOutputDir)')" />
-
-        <Copy SourceFiles="@(ServerComponents)" DestinationFolder="$(ReleaseOutputDir)%(RecursiveDir)" />
-        <Copy SourceFiles="@(License)" DestinationFolder="$(ReleaseOutputDir)%(RecursiveDir)" />
-        <Copy SourceFiles="@(Data)" DestinationFolder="$(ReleaseOutputDir)db\%(RecursiveDir)" />
-
-        <Delete Files="$(ZipFile)" Condition="Exists('$(ZipFile)')" />
-
-        <Exec Command='$(SevenZipExe) a -t7z "$(ZipFile)" "$(ProjectDir)release\$(ProjectName)\*" -mx=5 -m0=lzma2' />
-    </Target>
-    
 </Project>

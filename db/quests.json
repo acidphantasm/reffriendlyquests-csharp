@@ -1,5 +1,7 @@
 ﻿{
   "68341eb25619c8e2a9031501": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -49,6 +51,8 @@
     ]
   },
   "68341f6fe2e7ef70a3060a0a": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -98,6 +102,8 @@
     ]
   },
   "6834202a186efa3c5b07f9a2": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -147,6 +153,8 @@
     ]
   },
   "683421515619c8e2a9031511": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -196,6 +204,8 @@
     ]
   },
   "68342265a8d674b5740b31f0": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -245,6 +255,8 @@
     ]
   },
   "68342446a8d674b5740b31fc": {
+    "AvailableForStart": [],
+    "Fail": [],
     "AvailableForFinish": [
       {
         "completeInSeconds": 0,
@@ -627,6 +639,108 @@
         "parentId": "",
         "type": "Elimination",
         "value": 10,
+        "visibilityConditions": []
+      }
+    ]
+  },
+  "69788d4e963f08d9140bce19": {
+    "AvailableForStart": [],
+    "Fail": [],
+    "AvailableForFinish": [
+      {
+        "completeInSeconds": 0,
+        "conditionType": "CounterCreator",
+        "counter": {
+          "conditions": [
+            {
+              "bodyPart": [],
+              "compareMethod": ">=",
+              "conditionType": "Kills",
+              "daytime": {
+                "from": 0,
+                "to": 0
+              },
+              "distance": {
+                "compareMethod": ">=",
+                "value": 0
+              },
+              "dynamicLocale": false,
+              "enemyEquipmentExclusive": [],
+              "enemyEquipmentInclusive": [],
+              "enemyHealthEffects": [],
+              "id": "69788d4e963f08d9140bce1d",
+              "resetOnSessionEnd": false,
+              "savageRole": [],
+              "target": "AnyPmc",
+              "value": 1,
+              "weapon": [],
+              "weaponCaliber": [],
+              "weaponModsExclusive": [],
+              "weaponModsInclusive": []
+            }
+          ],
+          "id": "69788d4e963f08d9140bce1e"
+        },
+        "doNotResetIfCounterCompleted": false,
+        "dynamicLocale": false,
+        "globalQuestCounterId": "",
+        "id": "69788d4e963f08d9140bce1c",
+        "index": 0,
+        "oneSessionOnly": false,
+        "parentId": "",
+        "type": "Elimination",
+        "value": 5,
+        "visibilityConditions": []
+      }
+    ]
+  },
+  "697895277d31587eab080266": {
+    "AvailableForStart": [],
+    "Fail": [],
+    "AvailableForFinish": [
+      {
+        "completeInSeconds": 0,
+        "conditionType": "CounterCreator",
+        "counter": {
+          "conditions": [
+            {
+              "bodyPart": [],
+              "compareMethod": ">=",
+              "conditionType": "Kills",
+              "daytime": {
+                "from": 0,
+                "to": 0
+              },
+              "distance": {
+                "compareMethod": ">=",
+                "value": 0
+              },
+              "dynamicLocale": false,
+              "enemyEquipmentExclusive": [],
+              "enemyEquipmentInclusive": [],
+              "enemyHealthEffects": [],
+              "id": "697895277d31587eab080267",
+              "resetOnSessionEnd": false,
+              "savageRole": [],
+              "target": "AnyPmc",
+              "value": 1,
+              "weapon": [],
+              "weaponCaliber": [],
+              "weaponModsExclusive": [],
+              "weaponModsInclusive": []
+            }
+          ],
+          "id": "697895277d31587eab080268"
+        },
+        "doNotResetIfCounterCompleted": false,
+        "dynamicLocale": false,
+        "globalQuestCounterId": "",
+        "id": "6978a2bc18130b67d9156d7a",
+        "index": 0,
+        "oneSessionOnly": false,
+        "parentId": "",
+        "type": "Elimination",
+        "value": 60,
         "visibilityConditions": []
       }
     ]
